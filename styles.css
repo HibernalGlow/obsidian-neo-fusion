@@ -1,0 +1,174 @@
+/* Use the relocated node to identify the rail across Obsidian versions. */
+body.neo-ribbon-vault-profile:not(.is-mobile) .workspace-ribbon:has(> .workspace-sidedock-vault-profile) {
+  --neo-button: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 0;
+  padding-bottom: 8px;
+  gap: 4px;
+
+  > .side-dock-actions {
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden auto;
+    scrollbar-width: none;
+    padding-block: 4px;
+  }
+
+  > .side-dock-actions > .side-dock-ribbon-action {
+    flex-shrink: 0;
+    width: var(--neo-button);
+    height: var(--neo-button);
+    padding: 0;
+  }
+
+  > .side-dock-settings:empty {
+    display: none;
+  }
+
+  > .workspace-sidedock-vault-profile {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    pointer-events: auto;
+
+    &::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      margin-block: 2px;
+      background: var(--background-modifier-border);
+    }
+
+    .workspace-drawer-vault-switcher-icon,
+    .workspace-drawer-vault-name,
+    .clickable-icon:has(svg:is(.help, .lucide-help-circle, .lucide-circle-help)) {
+      display: none;
+    }
+
+    .workspace-drawer-vault-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+    }
+
+    :is(.workspace-drawer-vault-switcher, .clickable-icon) {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: var(--neo-button);
+      height: var(--neo-button);
+      margin: 0;
+      padding: 0;
+      border-radius: 9px;
+      color: var(--icon-color);
+      background: transparent;
+      box-shadow: none;
+      cursor: var(--cursor);
+      -webkit-app-region: no-drag;
+
+      &:is(:hover, :focus-visible, .has-active-menu) {
+        color: var(--text-normal);
+        background: var(--background-modifier-hover);
+      }
+    }
+
+    .workspace-drawer-vault-switcher[data-neo-initial]::before {
+      content: attr(data-neo-initial);
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--text-normal) 10%, transparent);
+      color: var(--text-normal);
+      font: 650 12px/21px system-ui, sans-serif;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .clickable-icon > svg {
+      width: 17px;
+      height: 17px;
+      opacity: 1;
+    }
+  }
+}
+
+/* Baseline Fusion adds an asymmetric macOS inset and reserves space below the tree. */
+body.neo-ribbon-vault-profile.layout-fusion.mod-macos.show-ribbon:not(.is-mobile):not(.hover-ribbon)
+  .workspace-ribbon:not(.is-collapsed):has(> .workspace-sidedock-vault-profile) {
+  padding-inline: 8px 0;
+}
+
+body.neo-ribbon-vault-profile:not(.is-mobile):not(.hide-vault-switcher-off)
+  .mod-sidedock.mod-left-split .workspace-leaf-content > :is(.node-insert-event, .view-content) {
+  padding-bottom: 8px;
+}
+
+/* The native heading and the property editor retain their theme and controls. */
+.metadata-container > .neo-property-action {
+  display: none;
+}
+.metadata-container.neo-properties-tight > .neo-property-action {
+  display: flex;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  min-height: 28px;
+  font-size: var(--metadata-label-font-size, .82em);
+}
+
+/* Match the specificity of pretty-property-cards without copying its visuals. */
+.workspace-split.mod-root .workspace-leaf-content[data-type="markdown"]
+:is(.cm-sizer, .markdown-preview-sizer > .mod-header) > .metadata-container.neo-properties-tight.neo-properties-compact:not(.markdown-embed *)
+.metadata-content > .metadata-properties:has(> .metadata-property[data-neo-card]) {
+  flex-flow: row wrap;
+  gap: 6px;
+
+  > .metadata-property:not([data-neo-card]) { display: none; }
+  > .metadata-property[data-neo-card] { flex: 1 1 100%; min-width: 0; }
+  > .metadata-property[data-neo-card="short"] { flex-basis: max(94px, 30%); }
+  > .metadata-property[data-neo-card="date"] { flex-basis: max(300px, 46%); order: 1; }
+
+  @container property-cards (max-width: 400px) {
+    > .metadata-property[data-neo-card="short"] {
+      padding: 2px 4px;
+      .multi-select-container { padding-inline: 3px; }
+      .metadata-input-longtext { margin-inline: 3px; }
+    }
+    > .metadata-property[data-neo-card="date"] {
+      flex-direction: row;
+      align-items: center;
+      padding: 2px 6px;
+      .metadata-property-key { width: 100px; }
+      .metadata-property-value { width: auto; }
+      .metadata-input-longtext { margin-inline: 0; }
+    }
+  }
+  @container property-cards (min-width: 401px) {
+    > .metadata-property[data-neo-card="short"] {
+      flex-basis: max(178px, 30%);
+      .metadata-property-key { width: 80px; }
+    }
+  }
+}
+.metadata-container.neo-properties-compact > .metadata-content > .metadata-add-button {
+  display: none;
+}
